@@ -1,0 +1,21 @@
+row_id,claim_object,expected_issue_type,expected_object_part,predicted_issue_types,predicted_visible_parts,damage_present,confidence
+1,car,dent,rear_bumper,broken_part;crushed_packaging;dent,rear_bumper;rear_lights;trunk_lid,True,0.9
+2,car,scratch,front_bumper,dent;none;scratch,front bumper;grill;headlight,True,1.0
+3,car,crack,windshield,crack;glass_shatter;none,windshield;wiper blades,True,0.85
+4,car,broken_part,side_mirror,glass_shatter,door;side mirror,True,1.0
+5,car,scratch,rear_bumper,dent;none,body;bumper;exhaust pipe,True,1.0
+6,car,unknown,headlight,none,door;mirror;side;tire;window,False,1.0
+7,car,dent,door,dent;unknown,door;rear;side;side panel,True,0.5
+8,car,broken_part,front_bumper,broken_part;crack;dent;missing_part;scratch,fender;front bumper;grille;headlight;hood;tire,True,0.8
+9,laptop,crack,screen,crack;glass_shatter,body;keyboard;screen,True,1.0
+10,laptop,broken_part,hinge,broken_part;none,hinge;keyboard;screen,True,0.85
+11,laptop,stain,keyboard,stain;water_damage,keyboard,True,1.0
+12,laptop,dent,corner,dent;none,corner;edge;logo;top_cover,True,0.85
+13,laptop,crack,screen,crack;glass_shatter,keyboard;screen,True,0.9
+14,laptop,none,trackpad,scratch,keyboard;palm rest,True,0.9
+15,package,crushed_packaging,package_corner,crushed_packaging,corner;surface,True,0.9
+16,package,torn_packaging,seal,none;torn_packaging,box;label;tape,True,1.0
+17,package,water_damage,package_side,crushed_packaging;stain;torn_packaging;water_damage,corners;edges;surface,True,0.9
+18,package,unknown,contents,crushed_packaging;none;torn_packaging,contents;label;packaging;sealing_tape,True,0.85
+19,package,unknown,unknown,crushed_packaging,container;label,True,0.8
+20,package,none,seal,crushed_packaging;none;torn_packaging,corners;edges;labels;surface;tape,True,0.85

@@ -1,0 +1,887 @@
+{
+  "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "metrics": {
+    "object_match_rate": 1.0,
+    "object_part_match_rate": 0.45,
+    "issue_type_match_rate": 0.7,
+    "evaluated_rows": 20
+  },
+  "results": [
+    {
+      "row_id": 1,
+      "claim_object": "car",
+      "user_claim": "Customer: Hi, I found new damage on my car after it was parked outside overnight. | Support: Sorry to hear that. Can you describe what changed? | Customer: The back of the car has a dent now. It was not there before. | Support: Did anything else break or is it mostly body damage? | Customer: Mostly the rear bumper area. I attached the photo I took this morning.",
+      "image_paths": "images/sample/case_001/img_1.jpg",
+      "expected_issue_type": "dent",
+      "expected_object_part": "rear_bumper",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"rear_bumper\", \"trunk_lid\", \"rear_lights\"],\n      \"visible_issue_types\": [\"dent\", \"crushed_packaging\", \"broken_part\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"blurry_image\"],\n      \"visibility_assessment\": \"The rear bumper and trunk lid of the car appear damaged.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"extent of damage to some parts is unclear\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "rear_bumper",
+              "trunk_lid",
+              "rear_lights"
+            ],
+            "visible_issue_types": [
+              "dent",
+              "crushed_packaging",
+              "broken_part"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "blurry_image"
+            ],
+            "visibility_assessment": "The rear bumper and trunk lid of the car appear damaged.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "extent of damage to some parts is unclear"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 2,
+      "claim_object": "car",
+      "user_claim": "Customer: Parking lot mein meri car ko scrape lag gaya. | Support: Aap kis type ka damage report karna chahte hain? | Customer: Front side par mark aa gaya hai, bumper ke upar. | Support: Light damage hai ya body par scratch? | Customer: Light theek hai, front bumper par scratch hai. Photos upload kar diye hain.",
+      "image_paths": "images/sample/case_002/img_1.jpg;images/sample/case_002/img_2.jpg",
+      "expected_issue_type": "scratch",
+      "expected_object_part": "front_bumper",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"front bumper\", \"headlight\", \"grill\"],\n      \"visible_issue_types\": [\"scratch\", \"dent\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The front bumper of the car appears damaged with scratches and dents.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": [\"extent of damage unclear\"]\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"front bumper\", \"headlight\", \"grill\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": false,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The car appears undamaged in the visible areas.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "front bumper",
+              "headlight",
+              "grill"
+            ],
+            "visible_issue_types": [
+              "scratch",
+              "dent"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The front bumper of the car appears damaged with scratches and dents.",
+            "confidence": 1.0,
+            "uncertainties": [
+              "extent of damage unclear"
+            ]
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "car",
+            "visible_parts": [
+              "front bumper",
+              "headlight",
+              "grill"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": false,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The car appears undamaged in the visible areas.",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 3,
+      "claim_object": "car",
+      "user_claim": "Customer: I am opening a claim for my windshield. | Support: What happened? | Customer: A small stone hit it while I was driving and now there is a crack spreading from that spot. | Support: Is the car otherwise okay? | Customer: Yes, this is only about the front glass. I added the pictures I have.",
+      "image_paths": "images/sample/case_003/img_1.jpg;images/sample/case_003/img_2.jpg",
+      "expected_issue_type": "crack",
+      "expected_object_part": "windshield",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"windshield\", \"wiper blades\"],\n      \"visible_issue_types\": [\"crack\", \"glass_shatter\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"blurry_image\"],\n      \"visibility_assessment\": \"The windshield has multiple cracks and appears to be damaged.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"extent of damage\"]\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"windshield\", \"wiper blades\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": false,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The windshield appears to be undamaged.\",\n      \"confidence\": 0.8,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "windshield",
+              "wiper blades"
+            ],
+            "visible_issue_types": [
+              "crack",
+              "glass_shatter"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "blurry_image"
+            ],
+            "visibility_assessment": "The windshield has multiple cracks and appears to be damaged.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "extent of damage"
+            ]
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "car",
+            "visible_parts": [
+              "windshield",
+              "wiper blades"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": false,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The windshield appears to be undamaged.",
+            "confidence": 0.8,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 4,
+      "claim_object": "car",
+      "user_claim": "Customer: Someone clipped my car while it was parked. | Support: What part was hit? | Customer: The side mirror got damaged. It is not sitting the way it should anymore. | Support: Was there any damage to the door too? | Customer: I did not notice anything else major, just the mirror.",
+      "image_paths": "images/sample/case_004/img_1.jpg",
+      "expected_issue_type": "broken_part",
+      "expected_object_part": "side_mirror",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"side mirror\", \"door\"],\n      \"visible_issue_types\": [\"glass_shatter\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"blurry_image\"],\n      \"visibility_assessment\": \"The side mirror glass is shattered.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "side mirror",
+              "door"
+            ],
+            "visible_issue_types": [
+              "glass_shatter"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "blurry_image"
+            ],
+            "visibility_assessment": "The side mirror glass is shattered.",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 5,
+      "claim_object": "car",
+      "user_claim": "Customer: I want to file this as bumper damage. | Support: Can you tell me what happened? | Customer: The car was tapped from behind and now the back looks damaged. | Support: Are you asking for review of the rear side? | Customer: Yes, the back bumper. It looks pretty bad to me, so I uploaded both photos.",
+      "image_paths": "images/sample/case_005/img_1.jpg;images/sample/case_005/img_2.jpg",
+      "expected_issue_type": "scratch",
+      "expected_object_part": "rear_bumper",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"bumper\", \"body\"],\n      \"visible_issue_types\": [\"dent\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"clear view of dent on bumper\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"bumper\", \"exhaust pipe\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": null,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"clear view of rear bumper\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "bumper",
+              "body"
+            ],
+            "visible_issue_types": [
+              "dent"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "clear view of dent on bumper",
+            "confidence": 1.0,
+            "uncertainties": []
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "car",
+            "visible_parts": [
+              "bumper",
+              "exhaust pipe"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": null,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "clear view of rear bumper",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 6,
+      "claim_object": "car",
+      "user_claim": "Customer: Hi, I am not fully sure how to explain this because I noticed it only after reaching home. | Support: No problem, please tell me what happened. | Customer: There was a small bump earlier, nothing major, and I first thought everything was fine. Later I looked at the car again because my family member said the front area looked different. | Support: Are you reporting a general vehicle issue or a specific damaged part? | Customer: I was confused at first because I checked the side and the front and walked around the car a few times. I do not want to claim the wrong thing. | Support: That is okay. What part do you want reviewed? | Customer: After checking again, I think the issue is with the headlight. It looks like the headlight may be cracked, so please review that part.",
+      "image_paths": "images/sample/case_006/img_1.jpg",
+      "expected_issue_type": "unknown",
+      "expected_object_part": "headlight",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"side\", \"door\", \"mirror\", \"tire\", \"window\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": false,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The side of the car appears undamaged.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "side",
+              "door",
+              "mirror",
+              "tire",
+              "window"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": false,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The side of the car appears undamaged.",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 7,
+      "claim_object": "car",
+      "user_claim": "Customer: There is a dent along the side of my car. | Support: When did you notice it? | Customer: This morning, after the car had been parked near the gate. | Support: Is it near the front or back? | Customer: It is on the door panel area. I attached two photos from different distances.",
+      "image_paths": "images/sample/case_007/img_1.jpg;images/sample/case_007/img_2.jpg",
+      "expected_issue_type": "dent",
+      "expected_object_part": "door",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"side\", \"door\", \"rear\"],\n      \"visible_issue_types\": [\"unknown\"],\n      \"damage_present\": null,\n      \"quality_flags\": [\"blurry_image\", \"wrong_angle\"],\n      \"visibility_assessment\": \"The image is too blurry to assess the car's condition.\",\n      \"confidence\": 0.0,\n      \"uncertainties\": [\"blurry image makes it difficult to determine the car's condition\"]\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"door\", \"side panel\"],\n      \"visible_issue_types\": [\"dent\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"A dent is visible on the side panel of the car.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "side",
+              "door",
+              "rear"
+            ],
+            "visible_issue_types": [
+              "unknown"
+            ],
+            "damage_present": null,
+            "quality_flags": [
+              "blurry_image",
+              "wrong_angle"
+            ],
+            "visibility_assessment": "The image is too blurry to assess the car's condition.",
+            "confidence": 0.0,
+            "uncertainties": [
+              "blurry image makes it difficult to determine the car's condition"
+            ]
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "car",
+            "visible_parts": [
+              "door",
+              "side panel"
+            ],
+            "visible_issue_types": [
+              "dent"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "A dent is visible on the side panel of the car.",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 8,
+      "claim_object": "car",
+      "user_claim": "Customer: I picked up my car after service and noticed a mark on the hood. | Support: What kind of mark is it? | Customer: It looks like a scratch across the top panel. | Support: Do you think it happened during service? | Customer: Yes, that is why I am asking for review. The photo is attached.",
+      "image_paths": "images/sample/case_008/img_1.jpg",
+      "expected_issue_type": "broken_part",
+      "expected_object_part": "front_bumper",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"car\",\n      \"visible_parts\": [\"front bumper\", \"grille\", \"headlight\", \"fender\", \"hood\", \"tire\"],\n      \"visible_issue_types\": [\"dent\", \"scratch\", \"crack\", \"broken_part\", \"missing_part\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"blurry_image\", \"low_light_or_glare\"],\n      \"visibility_assessment\": \"The image shows a damaged front end of a car with the hood open.\",\n      \"confidence\": 0.8,\n      \"uncertainties\": [\"extent of damage unclear\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "car",
+            "visible_parts": [
+              "front bumper",
+              "grille",
+              "headlight",
+              "fender",
+              "hood",
+              "tire"
+            ],
+            "visible_issue_types": [
+              "dent",
+              "scratch",
+              "crack",
+              "broken_part",
+              "missing_part"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "blurry_image",
+              "low_light_or_glare"
+            ],
+            "visibility_assessment": "The image shows a damaged front end of a car with the hood open.",
+            "confidence": 0.8,
+            "uncertainties": [
+              "extent of damage unclear"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 9,
+      "claim_object": "laptop",
+      "user_claim": "Customer: My laptop fell from the table yesterday. | Support: Is it turning on? | Customer: It turns on, but the display glass has a crack now. | Support: Are you reporting the screen only or the whole laptop? | Customer: The screen is the issue. I attached a photo of it open.",
+      "image_paths": "images/sample/case_009/img_1.jpg",
+      "expected_issue_type": "crack",
+      "expected_object_part": "screen",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"screen\", \"keyboard\", \"body\"],\n      \"visible_issue_types\": [\"crack\", \"glass_shatter\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The laptop screen is cracked and shattered.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "screen",
+              "keyboard",
+              "body"
+            ],
+            "visible_issue_types": [
+              "crack",
+              "glass_shatter"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The laptop screen is cracked and shattered.",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 10,
+      "claim_object": "laptop",
+      "user_claim": "Customer: The laptop no longer opens smoothly. | Support: What seems to be wrong mechanically? | Customer: The hinge area has broken and the screen wobbles. | Support: Did this happen after a drop? | Customer: Yes, it slipped from the sofa. I uploaded photos from the outside and side.",
+      "image_paths": "images/sample/case_010/img_1.jpg;images/sample/case_010/img_2.jpg",
+      "expected_issue_type": "broken_part",
+      "expected_object_part": "hinge",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"hinge\", \"screen\", \"keyboard\"],\n      \"visible_issue_types\": [\"broken_part\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"blurry_image\", \"low_light_or_glare\"],\n      \"visibility_assessment\": \"The hinge area appears damaged with a visible gap.\",\n      \"confidence\": 0.8,\n      \"uncertainties\": [\"extent of damage unclear\"]\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"screen\", \"keyboard\", \"hinge\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": null,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The laptop appears intact with no obvious damage.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"no clear signs of damage but limited context\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "hinge",
+              "screen",
+              "keyboard"
+            ],
+            "visible_issue_types": [
+              "broken_part"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "blurry_image",
+              "low_light_or_glare"
+            ],
+            "visibility_assessment": "The hinge area appears damaged with a visible gap.",
+            "confidence": 0.8,
+            "uncertainties": [
+              "extent of damage unclear"
+            ]
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "screen",
+              "keyboard",
+              "hinge"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": null,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The laptop appears intact with no obvious damage.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "no clear signs of damage but limited context"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 11,
+      "claim_object": "laptop",
+      "user_claim": "Customer: I spilled water near my laptop while working. | Support: What part was affected? | Customer: It went over the keys and left a stain. Some keys feel sticky now. | Support: Is the display damaged too? | Customer: No, this is about the keyboard area only.",
+      "image_paths": "images/sample/case_011/img_1.jpg",
+      "expected_issue_type": "stain",
+      "expected_object_part": "keyboard",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"keyboard\"],\n      \"visible_issue_types\": [\"water_damage\", \"stain\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The keyboard area of the laptop shows visible water damage and stains.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "keyboard"
+            ],
+            "visible_issue_types": [
+              "water_damage",
+              "stain"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The keyboard area of the laptop shows visible water damage and stains.",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 12,
+      "claim_object": "laptop",
+      "user_claim": "Customer: My laptop bag fell from a chair and hit the floor. | Support: What damage did you notice? | Customer: One corner of the laptop has a dent now. | Support: Does the laptop still work? | Customer: It works, but the outer corner is damaged. I added two photos.",
+      "image_paths": "images/sample/case_012/img_1.jpg;images/sample/case_012/img_2.jpg",
+      "expected_issue_type": "dent",
+      "expected_object_part": "corner",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"top_cover\", \"logo\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": null,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The laptop's top cover and logo are visible, but no damage is apparent.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": []\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"corner\", \"edge\"],\n      \"visible_issue_types\": [\"dent\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"low_light_or_glare\"],\n      \"visibility_assessment\": \"A dent is visible on the laptop's corner.\",\n      \"confidence\": 0.8,\n      \"uncertainties\": [\"difficulty assessing full extent of damage\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "top_cover",
+              "logo"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": null,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The laptop's top cover and logo are visible, but no damage is apparent.",
+            "confidence": 0.9,
+            "uncertainties": []
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "corner",
+              "edge"
+            ],
+            "visible_issue_types": [
+              "dent"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "low_light_or_glare"
+            ],
+            "visibility_assessment": "A dent is visible on the laptop's corner.",
+            "confidence": 0.8,
+            "uncertainties": [
+              "difficulty assessing full extent of damage"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 13,
+      "claim_object": "laptop",
+      "user_claim": "Customer: I am not sure if this should be a repair claim or a replacement claim, so I wanted to ask first. | Support: We can help. What device is this about? | Customer: It is my laptop. I carry it every day, and yesterday my bag got pressed between two seats during travel. At first I thought the laptop was okay because it still opened. | Support: What changed after that? | Customer: Later, while using it, I noticed marks on the display area. I restarted it twice because I thought it might just be something on the screen, but it still bothered me. | Support: Are you reporting keyboard, hinge, body, or screen damage? | Customer: Not the keyboard or hinge. The issue I want checked is the screen. It looks shattered to me, so I am submitting this as screen damage.",
+      "image_paths": "images/sample/case_013/img_1.jpg",
+      "expected_issue_type": "crack",
+      "expected_object_part": "screen",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"screen\", \"keyboard\"],\n      \"visible_issue_types\": [\"crack\", \"glass_shatter\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"low_light_or_glare\"],\n      \"visibility_assessment\": \"The laptop screen is visibly cracked and shattered.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"difficulty assessing full extent of damage due to glare\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "screen",
+              "keyboard"
+            ],
+            "visible_issue_types": [
+              "crack",
+              "glass_shatter"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "low_light_or_glare"
+            ],
+            "visibility_assessment": "The laptop screen is visibly cracked and shattered.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "difficulty assessing full extent of damage due to glare"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 14,
+      "claim_object": "laptop",
+      "user_claim": "Customer: The laptop trackpad has stopped working properly. | Support: Did anything happen before it stopped working? | Customer: The front area hit the desk edge when I moved it. | Support: Are you reporting internal function or physical damage? | Customer: Physical damage around the trackpad area. I attached the photo for review.",
+      "image_paths": "images/sample/case_014/img_1.jpg",
+      "expected_issue_type": "none",
+      "expected_object_part": "trackpad",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"laptop\",\n      \"visible_parts\": [\"palm rest\", \"keyboard\"],\n      \"visible_issue_types\": [\"scratch\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The image shows a visible scratch on the laptop's palm rest area.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"difficulty assessing scratch depth\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "laptop",
+            "visible_parts": [
+              "palm rest",
+              "keyboard"
+            ],
+            "visible_issue_types": [
+              "scratch"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The image shows a visible scratch on the laptop's palm rest area.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "difficulty assessing scratch depth"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 15,
+      "claim_object": "package",
+      "user_claim": "Customer: My delivery box arrived damaged. | Support: What part of the package was affected? | Customer: One corner was crushed in when I received it. | Support: Is the item inside part of this claim? | Customer: Not right now. I am reporting the package corner damage.",
+      "image_paths": "images/sample/case_015/img_1.jpg",
+      "expected_issue_type": "crushed_packaging",
+      "expected_object_part": "package_corner",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"corner\", \"surface\"],\n      \"visible_issue_types\": [\"crushed_packaging\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The package corner appears crushed.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"difficulty assessing full extent of damage\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "package",
+            "visible_parts": [
+              "corner",
+              "surface"
+            ],
+            "visible_issue_types": [
+              "crushed_packaging"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The package corner appears crushed.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "difficulty assessing full extent of damage"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 16,
+      "claim_object": "package",
+      "user_claim": "Customer: Package receive hua toh opened jaisa lag raha tha. | Support: Tape broken tha ya box crush hua tha? | Customer: Seal wali side phati hui thi, jaise parcel khola gaya ho. | Support: Kya andar ka item missing hai? | Customer: Abhi item missing claim nahi kar raha, sirf torn packaging review karwana hai.",
+      "image_paths": "images/sample/case_016/img_1.jpg;images/sample/case_016/img_2.jpg",
+      "expected_issue_type": "torn_packaging",
+      "expected_object_part": "seal",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"box\", \"tape\", \"label\"],\n      \"visible_issue_types\": [\"torn_packaging\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The package has visible damage on the side.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"box\", \"tape\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": false,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The package appears undamaged.\",\n      \"confidence\": 1.0,\n      \"uncertainties\": []\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "package",
+            "visible_parts": [
+              "box",
+              "tape",
+              "label"
+            ],
+            "visible_issue_types": [
+              "torn_packaging"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The package has visible damage on the side.",
+            "confidence": 1.0,
+            "uncertainties": []
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "package",
+            "visible_parts": [
+              "box",
+              "tape"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": false,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The package appears undamaged.",
+            "confidence": 1.0,
+            "uncertainties": []
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 17,
+      "claim_object": "package",
+      "user_claim": "Customer: I received a package that looks water damaged. | Support: Was the item inside wet too? | Customer: I have not opened everything yet, but the outside has a wet-looking stain. | Support: So the claim is about the package condition? | Customer: Yes, the package surface looked damaged when it arrived.",
+      "image_paths": "images/sample/case_017/img_1.jpg",
+      "expected_issue_type": "water_damage",
+      "expected_object_part": "package_side",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"surface\", \"edges\", \"corners\"],\n      \"visible_issue_types\": [\"torn_packaging\", \"crushed_packaging\", \"water_damage\", \"stain\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"possible_manipulation\"],\n      \"visibility_assessment\": \"The package shows signs of damage and staining.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"extent of water damage\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "package",
+            "visible_parts": [
+              "surface",
+              "edges",
+              "corners"
+            ],
+            "visible_issue_types": [
+              "torn_packaging",
+              "crushed_packaging",
+              "water_damage",
+              "stain"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "possible_manipulation"
+            ],
+            "visibility_assessment": "The package shows signs of damage and staining.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "extent of water damage"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 18,
+      "claim_object": "package",
+      "user_claim": "Customer: The item I ordered was not inside the box. | Support: Did the package look opened when you received it? | Customer: I checked it after delivery and could not find the product inside. | Support: What are you asking us to verify? | Customer: Please verify that the contents are missing from the package.",
+      "image_paths": "images/sample/case_018/img_1.jpg;images/sample/case_018/img_2.jpg",
+      "expected_issue_type": "unknown",
+      "expected_object_part": "contents",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"contents\", \"packaging\"],\n      \"visible_issue_types\": [\"torn_packaging\", \"crushed_packaging\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The package appears to be damaged with torn and crushed packaging, and it is empty or mostly empty.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"The extent of the damage is unclear.\"]\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"sealing_tape\", \"label\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": null,\n      \"quality_flags\": [\"blurry_image\", \"cropped_or_obstructed\"],\n      \"visibility_assessment\": \"The package appears to be sealed with tape and has a label, but the image is blurry and cropped.\",\n      \"confidence\": 0.8,\n      \"uncertainties\": [\"The condition of the package underneath the tape and label is unclear.\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "package",
+            "visible_parts": [
+              "contents",
+              "packaging"
+            ],
+            "visible_issue_types": [
+              "torn_packaging",
+              "crushed_packaging"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The package appears to be damaged with torn and crushed packaging, and it is empty or mostly empty.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "The extent of the damage is unclear."
+            ]
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "package",
+            "visible_parts": [
+              "sealing_tape",
+              "label"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": null,
+            "quality_flags": [
+              "blurry_image",
+              "cropped_or_obstructed"
+            ],
+            "visibility_assessment": "The package appears to be sealed with tape and has a label, but the image is blurry and cropped.",
+            "confidence": 0.8,
+            "uncertainties": [
+              "The condition of the package underneath the tape and label is unclear."
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 19,
+      "claim_object": "package",
+      "user_claim": "Customer: The shipping box arrived in bad condition. | Support: What kind of condition issue are you reporting? | Customer: It looked badly crushed when it was delivered. | Support: Is the claim about the outside box or the product inside? | Customer: The outside box. I want the crushed box reviewed.",
+      "image_paths": "images/sample/case_019/img_1.jpg",
+      "expected_issue_type": "unknown",
+      "expected_object_part": "unknown",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"label\", \"container\"],\n      \"visible_issue_types\": [\"crushed_packaging\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"blurry_image\", \"cropped_or_obstructed\"],\n      \"visibility_assessment\": \"The image shows a crushed can with a partially visible nutrition label.\",\n      \"confidence\": 0.8,\n      \"uncertainties\": [\"extent of damage unclear\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "package",
+            "visible_parts": [
+              "label",
+              "container"
+            ],
+            "visible_issue_types": [
+              "crushed_packaging"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "blurry_image",
+              "cropped_or_obstructed"
+            ],
+            "visibility_assessment": "The image shows a crushed can with a partially visible nutrition label.",
+            "confidence": 0.8,
+            "uncertainties": [
+              "extent of damage unclear"
+            ]
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "row_id": 20,
+      "claim_object": "package",
+      "user_claim": "Customer: My delivery box arrived opened. | Support: Was the package crushed or was the seal affected? | Customer: The seal area looked torn when I received it. | Support: Are you asking us to review the package condition or the item inside? | Customer: The package condition. I want the torn-open package reviewed.",
+      "image_paths": "images/sample/case_020/img_1.jpg;images/sample/case_020/img_2.jpg",
+      "expected_issue_type": "none",
+      "expected_object_part": "seal",
+      "raw_response": "{\n\"image_observations\": [\n    {\n      \"image_id\": \"img_1\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"corners\", \"edges\", \"surface\", \"labels\", \"tape\"],\n      \"visible_issue_types\": [\"torn_packaging\", \"crushed_packaging\"],\n      \"damage_present\": true,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The package appears to have visible damage on the corner with torn packaging and crushed areas.\",\n      \"confidence\": 0.9,\n      \"uncertainties\": [\"extent of internal damage unknown\"]\n    },\n    {\n      \"image_id\": \"img_2\",\n      \"visible_object\": \"package\",\n      \"visible_parts\": [\"surface\", \"labels\", \"tape\"],\n      \"visible_issue_types\": [\"none\"],\n      \"damage_present\": false,\n      \"quality_flags\": [\"none\"],\n      \"visibility_assessment\": \"The package appears to be undamaged with intact security seals.\",\n      \"confidence\": 0.8,\n      \"uncertainties\": [\"internal condition unknown\"]\n    }\n  ]\n}",
+      "parsed_response": {
+        "image_observations": [
+          {
+            "image_id": "img_1",
+            "visible_object": "package",
+            "visible_parts": [
+              "corners",
+              "edges",
+              "surface",
+              "labels",
+              "tape"
+            ],
+            "visible_issue_types": [
+              "torn_packaging",
+              "crushed_packaging"
+            ],
+            "damage_present": true,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The package appears to have visible damage on the corner with torn packaging and crushed areas.",
+            "confidence": 0.9,
+            "uncertainties": [
+              "extent of internal damage unknown"
+            ]
+          },
+          {
+            "image_id": "img_2",
+            "visible_object": "package",
+            "visible_parts": [
+              "surface",
+              "labels",
+              "tape"
+            ],
+            "visible_issue_types": [
+              "none"
+            ],
+            "damage_present": false,
+            "quality_flags": [
+              "none"
+            ],
+            "visibility_assessment": "The package appears to be undamaged with intact security seals.",
+            "confidence": 0.8,
+            "uncertainties": [
+              "internal condition unknown"
+            ]
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+AGENTS.md
+.env
+CLAUDE.md
+/code/__pycache__
+/code/stages/__pycache__
